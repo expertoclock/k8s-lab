@@ -1,0 +1,33 @@
+web:
+  replicas: 3
+  image: nginx:1.27-alpine
+  port: 80
+  resources:
+    cpuRequest: "50m"
+    memoryRequest: "64Mi"
+    cpuLimit: "100m"
+    memoryLimit: "128Mi"
+
+db:
+  image: redis:alpine
+  port: 6379
+  password: "supersecret123"
+  storageSize: "100Mi"
+  resources:
+    cpuRequest: "50m"
+    memoryRequest: "64Mi"
+    cpuLimit: "200m"
+    memoryLimit: "256Mi"
+
+ingress:
+  host: myapp.local
+
+html:
+  content: |
+    <!DOCTYPE html>
+    <html>
+    <body>
+      <h1>Hello from Talha's K8s Cluster!</h1>
+      <p>Deployed with Helm!</p>
+    </body>
+    </html>
